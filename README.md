@@ -1,4 +1,28 @@
 <!-- markdownlint-disable MD001 MD041 -->
+
+## DeepSeek V4.1 Flash on A100 and A800 · SM80
+
+This is the independent [`codex/sm80`](https://github.com/jjlinnn/vllm/tree/codex/sm80)
+branch of `jjlinnn/vllm`. It preserves the Ampere implementation from upstream
+[`7a4825a9`](https://github.com/vllm-project/vllm/commit/7a4825a90ceb57eca503a10434b81b805b19c389)
+and adds four opt-in prefill optimizations for single-node TP8.
+
+| Option | What changes |
+| --- | --- |
+| `mqa` | Reuse expanded MXFP4 keys across four queries. |
+| `compact` | Score candidates directly from paged KV and remap compact scores to logical indices. |
+| `mhc` | Fuse post-mixing, collapse and normalization at the mHC boundary. |
+| `marlin` | Use smaller Marlin tiles for short expert tails. |
+
+**Experimental.** Build from this branch to use the new CUDA operators.
+The eight-A100 benchmarks in [#76072](https://github.com/vllm-project/vllm/pull/76072)
+measure an earlier prototype. The integrated branch still needs GPU validation.
+
+**[中文部署、测试和回退指南](sm80/README.md)** · [Launcher](sm80/serve.sh) ·
+[26 focused tests](sm80/check.py) · [Kernel eligibility](docs/configuration/optimization.md#deepseek-v41-flash-prefill-on-nvidia-a100-and-a800)
+
+---
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vllm-project/vllm/main/docs/assets/logos/vllm-logo-text-dark.png">
